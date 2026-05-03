@@ -1,0 +1,36 @@
+version: '3.8'
+services:
+
+  db:
+    image: postgis/postgis:15-3.3
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: matramich_db
+      POSTGRES_USER: matramich
+      POSTGRES_PASSWORD: matramich_dev_pass
+    ports: ["5432:5432"]
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    ports: ["3000:3000"]
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DATABASE_URL: postgresql://matramich:matramich_dev_pass@db:5432/matramich_db
+      JWT_SECRET: dev_secret_changez_en_production
+    depends_on: [db]
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    command: npx nodemon server.js
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+volumes:
+  postgres_data:

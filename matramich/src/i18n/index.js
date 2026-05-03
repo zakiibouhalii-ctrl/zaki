@@ -1,0 +1,220 @@
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+
+const fr = {
+  app: { name: 'matramich', tagline: 'Ne jette plus. Sauve.' },
+  lang: { title: 'Choisir votre langue', sub: 'Modifiable dans les paramètres', btn: 'Continuer' },
+  auth: {
+    phoneTitle: 'Votre numéro', phoneSub: 'Nous vous enverrons un code SMS',
+    placeholder: '0555 123 456', send: 'Recevoir le code',
+    otpTitle: 'Code de vérification', otpSub: 'Code envoyé au',
+    verify: 'Vérifier', resend: 'Renvoyer',
+    buyer: 'Acheteur', seller: 'Vendeur', typeTitle: 'Je suis un...',
+  },
+  onboarding: {
+    s1t: 'De bons repas à prix réduit', s1s: 'Trouvez des surplus alimentaires près de chez vous.',
+    s2t: 'Publiez en 60 secondes', s2s: 'Mettez vos surplus en ligne avec photo et prix.',
+    s3t: 'Sauvons ensemble', s3s: 'Chaque panier récupéré réduit le gaspillage.',
+    next: 'Suivant', skip: 'Passer', start: 'Commencer',
+  },
+  tabs: { discover: 'Découvrir', browse: 'Parcourir', delivery: 'Livraison', favorites: 'Favoris', profile: 'Profil' },
+  home: {
+    search: 'Rechercher', nearYou: 'Offres proches de vous', seeAll: 'Voir tout',
+    hero: 'De bons repas à prix réduit, sauvons ensemble !', heroSub: 'Offres du jour disponibles',
+    noOffers: 'Aucune offre dans votre zone', noOffersSub: 'Revenez plus tard',
+    list: 'Liste', map: 'Carte',
+  },
+  cats: { all: 'Tout', bakery: 'Boulangerie', grocery: 'Épicerie', restaurant: 'Restaurant', caterer: 'Traiteur', other: 'Autre' },
+  offer: {
+    reserve: 'Réserver maintenant', reserved: 'Déjà réservé', free: 'Don gratuit',
+    expires: 'Expire dans', left: 'restants', reviews: 'avis', viewSeller: 'Voir ›',
+    description: 'Description', pickup: 'Retrait sur place', dlc: 'DLC',
+  },
+  confirm: {
+    title: 'Réservation confirmée !', sub: 'Présentez ce code au vendeur',
+    before: 'À récupérer avant', price: 'Prix payé', cash: 'Espèces à la remise',
+    cancel: 'Annuler la réservation', rate: 'Noter le vendeur',
+  },
+  publish: {
+    title: 'Publier une offre', photo: 'Ajouter une photo', photoSub: 'JPG, PNG · Max 5MB',
+    name: 'Nom du produit', namePh: 'Ex : Panier surprise, pain...',
+    price: 'Prix (DA)', priceHint: '0 = Don gratuit', qty: 'Quantité', cat: 'Catégorie',
+    expiry: 'Heure limite', desc: 'Description', descPh: 'État, allergènes...',
+    submit: "Publier l'offre", donBanner: 'Don gratuit — priorité aux associations',
+    charter: 'Vous confirmez respecter la charte sanitaire Matramich.',
+  },
+  myOffers: {
+    title: 'Mes offres', active: 'Actives', expired: 'Expirées',
+    reservations: 'réservations', kgSaved: 'kg sauvés', rating: 'Ma note', sales: 'Ventes',
+    pause: 'Pause', delete: 'Supprimer', edit: 'Modifier',
+    sActive: 'Active', sPaused: 'En pause', sExpired: 'Expirée', sDone: 'Terminée',
+  },
+  account: {
+    title: 'Gestion de compte',
+    s1: 'PARAMÈTRES', accountDetails: 'Détails du compte', paymentCards: 'Cartes de paiement',
+    vouchers: 'Bons & remises', exclusive: 'Avantages Exclusifs', notifications: 'Notifications',
+    s2: 'COMMUNAUTÉ', inviteFriends: 'Inviter des amis', recommendShop: 'Recommander un commerce',
+    s3: 'AIDE', support: 'Support', registerShop: 'Inscrivez votre commerce alimentaire',
+    s4: 'AUTRE', hiddenShops: 'Commerces cachés', blog: 'Blog', legal: 'Mentions légales',
+    logout: 'Se déconnecter',
+  },
+  profile: {
+    co2: 'CO2e évité', savings: 'Économies réalisées', charges: "charges d'un smartphone",
+    inviteTitle: 'Invitez vos amis !',
+    inviteSub: 'Gagnez un bon pour chaque ami qui rejoint et sauve des repas !',
+    inviteBtn: 'Gagnez des bons de 250 DA',
+    earnTitle: 'Gagnez autant de bons de 250 DA que possible',
+    earnSub: "Chaque fois qu'un ami sauve son premier Panier Surprise, vous gagnez un bon de 250 DA, tout en faisant un geste pour la planète !",
+    earnBtn: "Ok, j'ai compris",
+    kgSaved: 'kg sauvés', meals: 'repas sauvés', version: 'Version',
+  },
+  common: { ok: 'OK', cancel: 'Annuler', loading: 'Chargement...', back: 'Retour', da: 'DA' },
+};
+
+const ar = {
+  app: { name: 'ماترامش', tagline: 'لا تُهدر. وفِّر.' },
+  lang: { title: 'اختر لغتك', sub: 'يمكن تغييرها لاحقاً', btn: 'متابعة' },
+  auth: {
+    phoneTitle: 'رقم هاتفك', phoneSub: 'سنرسل رمز تحقق SMS',
+    placeholder: '0555 123 456', send: 'استلام الرمز',
+    otpTitle: 'رمز التحقق', otpSub: 'الرمز أُرسل إلى',
+    verify: 'تحقق', resend: 'إعادة الإرسال',
+    buyer: 'مشتري', seller: 'بائع', typeTitle: 'أنا...',
+  },
+  onboarding: {
+    s1t: 'وجبات جيدة بسعر مخفض', s1s: 'اعثر على الفائض الغذائي بالقرب منك.',
+    s2t: 'انشر في 60 ثانية', s2s: 'ضع فائضك بسرعة مع صورة وسعر.',
+    s3t: 'لنوفر معاً', s3s: 'كل سلة مستردة تقلل الهدر.',
+    next: 'التالي', skip: 'تخطي', start: 'ابدأ',
+  },
+  tabs: { discover: 'اكتشاف', browse: 'تصفح', delivery: 'توصيل', favorites: 'المفضلة', profile: 'ملفي' },
+  home: {
+    search: 'بحث', nearYou: 'العروض القريبة منك', seeAll: 'عرض الكل',
+    hero: 'وجبات جيدة بسعر مخفض، لنوفر معاً!', heroSub: 'عروض اليوم متاحة',
+    noOffers: 'لا توجد عروض', noOffersSub: 'عد لاحقاً',
+    list: 'قائمة', map: 'خريطة',
+  },
+  cats: { all: 'الكل', bakery: 'المخبزة', grocery: 'البقالة', restaurant: 'المطعم', caterer: 'طعام جاهز', other: 'أخرى' },
+  offer: {
+    reserve: 'احجز الآن', reserved: 'محجوز', free: 'تبرع مجاني',
+    expires: 'ينتهي خلال', left: 'متاح', reviews: 'تقييم', viewSeller: 'عرض ›',
+    description: 'الوصف', pickup: 'استلام في المكان', dlc: 'تاريخ الانتهاء',
+  },
+  confirm: {
+    title: 'تم تأكيد الحجز!', sub: 'أظهر هذا الرمز للبائع',
+    before: 'استلم قبل', price: 'السعر المدفوع', cash: 'نقداً عند الاستلام',
+    cancel: 'إلغاء الحجز', rate: 'تقييم البائع',
+  },
+  publish: {
+    title: 'نشر عرض', photo: 'إضافة صورة', photoSub: 'JPG، PNG · 5MB',
+    name: 'اسم المنتج', namePh: 'مثال: سلة مفاجأة...',
+    price: 'السعر (دج)', priceHint: '0 = تبرع مجاني', qty: 'الكمية', cat: 'الفئة',
+    expiry: 'الموعد النهائي', desc: 'الوصف', descPh: 'الحالة، مسببات الحساسية...',
+    submit: 'نشر العرض', donBanner: 'تبرع مجاني — أولوية للجمعيات',
+    charter: 'تؤكد التزامك بميثاق النظافة الصحية لماترامش.',
+  },
+  myOffers: {
+    title: 'عروضي', active: 'نشطة', expired: 'منتهية',
+    reservations: 'حجوزات', kgSaved: 'كغ محفوظة', rating: 'تقييمي', sales: 'مبيعات',
+    pause: 'إيقاف', delete: 'حذف', edit: 'تعديل',
+    sActive: 'نشط', sPaused: 'موقوف', sExpired: 'منتهي', sDone: 'مكتمل',
+  },
+  account: {
+    title: 'إدارة الحساب',
+    s1: 'الإعدادات', accountDetails: 'تفاصيل الحساب', paymentCards: 'بطاقات الدفع',
+    vouchers: 'القسائم والخصومات', exclusive: 'المزايا الحصرية', notifications: 'الإشعارات',
+    s2: 'المجتمع', inviteFriends: 'دعوة الأصدقاء', recommendShop: 'التوصية بمتجر',
+    s3: 'المساعدة', support: 'الدعم', registerShop: 'سجّل متجرك الغذائي',
+    s4: 'أخرى', hiddenShops: 'المتاجر المخفية', blog: 'المدونة', legal: 'الإشعار القانوني',
+    logout: 'تسجيل الخروج',
+  },
+  profile: {
+    co2: 'CO2 تم تجنبه', savings: 'الاقتصادات المحققة', charges: 'شحنات هاتف',
+    inviteTitle: 'ادعُ أصدقاءك!',
+    inviteSub: 'اربح قسيمة لكل صديق ينضم ويوفر وجبات!',
+    inviteBtn: 'اربح قسائم 250 دج',
+    earnTitle: 'اربح أكبر قدر من قسائم 250 دج',
+    earnSub: 'في كل مرة يوفر فيها صديق سلته الأولى، تربح قسيمة 250 دج.',
+    earnBtn: 'حسناً، فهمت',
+    kgSaved: 'كغ محفوظة', meals: 'وجبات محفوظة', version: 'الإصدار',
+  },
+  common: { ok: 'موافق', cancel: 'إلغاء', loading: 'جاري التحميل...', back: 'رجوع', da: 'دج' },
+};
+
+const en = {
+  app: { name: 'matramich', tagline: "Don't waste. Save." },
+  lang: { title: 'Choose your language', sub: 'You can change this in settings', btn: 'Continue' },
+  auth: {
+    phoneTitle: 'Your phone number', phoneSub: 'We will send you a verification code via SMS',
+    placeholder: '0555 123 456', send: 'Get the code',
+    otpTitle: 'Verification code', otpSub: 'Code sent to',
+    verify: 'Verify', resend: 'Resend code',
+    buyer: 'Buyer', seller: 'Seller', typeTitle: 'I am a...',
+  },
+  onboarding: {
+    s1t: 'Good meals at low prices', s1s: 'Find food surplus near you before it gets wasted.',
+    s2t: 'Publish in 60 seconds', s2s: 'List your surplus quickly with a photo and price.',
+    s3t: "Let's save together", s3s: 'Every basket recovered means less waste.',
+    next: 'Next', skip: 'Skip', start: 'Get started',
+  },
+  tabs: { discover: 'Discover', browse: 'Browse', delivery: 'Delivery', favorites: 'Saved', profile: 'Profile' },
+  home: {
+    search: 'Search', nearYou: 'Offers near you', seeAll: 'See all',
+    hero: 'Good meals at low prices, save together!', heroSub: "Today's offers available",
+    noOffers: 'No offers in your area', noOffersSub: 'Check back later',
+    list: 'List', map: 'Map',
+  },
+  cats: { all: 'All', bakery: 'Bakery', grocery: 'Grocery', restaurant: 'Restaurant', caterer: 'Caterer', other: 'Other' },
+  offer: {
+    reserve: 'Book now', reserved: 'Already booked', free: 'Free donation',
+    expires: 'Expires in', left: 'left', reviews: 'reviews', viewSeller: 'View ›',
+    description: 'Description', pickup: 'Pickup on site', dlc: 'Best before',
+  },
+  confirm: {
+    title: 'Booking confirmed!', sub: 'Show this code to the seller',
+    before: 'Pick up before', price: 'Price paid', cash: 'Cash on pickup',
+    cancel: 'Cancel booking', rate: 'Rate seller',
+  },
+  publish: {
+    title: 'Publish an offer', photo: 'Add a photo', photoSub: 'JPG, PNG · Max 5MB',
+    name: 'Product name', namePh: 'E.g.: Surprise basket...',
+    price: 'Price (DA)', priceHint: '0 = Free donation', qty: 'Quantity', cat: 'Category',
+    expiry: 'Pickup deadline', desc: 'Description', descPh: 'Condition, allergens...',
+    submit: 'Publish offer', donBanner: 'Free donation — shown first to associations',
+    charter: 'You confirm compliance with the Matramich sanitary charter.',
+  },
+  myOffers: {
+    title: 'My offers', active: 'Active', expired: 'Expired',
+    reservations: 'bookings', kgSaved: 'kg saved', rating: 'My rating', sales: 'Sales',
+    pause: 'Pause', delete: 'Delete', edit: 'Edit',
+    sActive: 'Active', sPaused: 'Paused', sExpired: 'Expired', sDone: 'Done',
+  },
+  account: {
+    title: 'Account management',
+    s1: 'SETTINGS', accountDetails: 'Account details', paymentCards: 'Payment cards',
+    vouchers: 'Vouchers & discounts', exclusive: 'Exclusive benefits', notifications: 'Notifications',
+    s2: 'COMMUNITY', inviteFriends: 'Invite friends', recommendShop: 'Recommend a store',
+    s3: 'HELP', support: 'Support', registerShop: 'Register your food store',
+    s4: 'OTHER', hiddenShops: 'Hidden stores', blog: 'Blog', legal: 'Legal notices',
+    logout: 'Log out',
+  },
+  profile: {
+    co2: 'CO2e avoided', savings: 'Savings made', charges: 'smartphone charges',
+    inviteTitle: 'Invite your friends!',
+    inviteSub: 'Earn a voucher for every friend who joins and saves meals!',
+    inviteBtn: 'Earn 250 DA vouchers',
+    earnTitle: 'Earn as many 250 DA vouchers as possible',
+    earnSub: 'Every time a friend saves their first Surprise Basket, you earn a 250 DA voucher.',
+    earnBtn: 'Got it!',
+    kgSaved: 'kg saved', meals: 'meals saved', version: 'Version',
+  },
+  common: { ok: 'OK', cancel: 'Cancel', loading: 'Loading...', back: 'Back', da: 'DA' },
+};
+
+i18n.use(initReactI18next).init({
+  resources: { fr: { translation: fr }, ar: { translation: ar }, en: { translation: en } },
+  lng: 'fr', fallbackLng: 'fr',
+  interpolation: { escapeValue: false },
+});
+
+export default i18n;

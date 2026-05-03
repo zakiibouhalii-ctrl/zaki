@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "matramich",
+    "slug": "matramich",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./src/assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./src/assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#2ECC71"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "dz.matramich.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Matramich utilise votre position pour afficher les offres proches de vous.",
+        "NSLocationAlwaysUsageDescription": "Matramich utilise votre position pour vous alerter des nouvelles offres.",
+        "NSCameraUsageDescription": "Matramich utilise l'appareil photo pour photographier vos produits.",
+        "NSPhotoLibraryUsageDescription": "Matramich accède à vos photos pour illustrer vos offres."
+      }
+    },
+    "android": {
+      "package": "dz.matramich.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./src/assets/adaptive-icon.png",
+        "backgroundColor": "#2ECC71"
+      },
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE"
+      ]
+    },
+    "plugins": [
+      "expo-location",
+      "expo-image-picker",
+      "expo-camera",
+      ["expo-notifications", {
+        "icon": "./src/assets/notification-icon.png",
+        "color": "#2ECC71"
+      }]
+    ],
+    "extra": {
+      "eas": { "projectId": "votre-project-id-eas" }
+    }
+  }
+}
